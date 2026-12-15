@@ -33,6 +33,24 @@ import {
 import type { BrandLogoHandle } from './index';
 
 describe('Product components', () => {
+  it('keeps the mobile menu neutral and reserves the accent for keyboard focus', () => {
+    const css = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../styles.css'), 'utf8');
+    const button = '.dt-product-topbar-menu-button';
+    const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split('}')[0];
+    const base = rule(button);
+    expect(base).toContain('width: 44px');
+    expect(base).toContain('height: 44px');
+    expect(base).toContain('color: var(--dt-text)');
+    expect(base).toContain('background: transparent');
+    expect(rule(`${button}:hover`)).toContain('background: var(--dt-surface-sunken)');
+    const open = rule(`.dt-product-topbar-menu[data-open='true'] ${button}`);
+    expect(open).toContain('color: var(--dt-text)');
+    expect(open).toContain('background: var(--dt-surface-sunken)');
+    const focus = rule(`${button}:focus-visible`);
+    expect(focus).toContain('outline: 3px solid var(--dt-accent)');
+    expect(focus).toContain('outline-offset: 2px');
+  });
+
   describe('BrandLogo', () => {
     it('preserves every letter position from the canonical SVG instead of stacking the paths', () => {
       const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../assets/brand/logo.svg'), 'utf8');

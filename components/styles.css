@@ -1349,12 +1349,26 @@
   gap: 0;
   border: 0;
   border-radius: var(--dt-radius-control);
-  background: color-mix(in srgb, var(--dt-surface) 78%, var(--dt-product-paper));
+  background: transparent;
   padding: 0;
-  color: var(--dt-product-accent);
+  color: var(--dt-text);
   cursor: pointer;
   font: inherit;
   list-style: none;
+}
+
+.dt-product-topbar-menu-button:hover {
+  background: var(--dt-surface-sunken);
+}
+
+.dt-product-topbar-menu[data-open='true'] .dt-product-topbar-menu-button {
+  color: var(--dt-text);
+  background: var(--dt-surface-sunken);
+}
+
+.dt-product-topbar-menu-button:focus-visible {
+  outline: 3px solid var(--dt-accent);
+  outline-offset: 2px;
 }
 
 .dt-product-topbar-menu-button span {
