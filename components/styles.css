@@ -1349,12 +1349,26 @@
   gap: 0;
   border: 0;
   border-radius: var(--dt-radius-control);
-  background: color-mix(in srgb, var(--dt-surface) 78%, var(--dt-product-paper));
+  background: transparent;
   padding: 0;
-  color: var(--dt-product-accent);
+  color: var(--dt-text);
   cursor: pointer;
   font: inherit;
   list-style: none;
+}
+
+.dt-product-topbar-menu-button:hover {
+  background: var(--dt-surface-sunken);
+}
+
+.dt-product-topbar-menu[data-open='true'] .dt-product-topbar-menu-button {
+  color: var(--dt-text);
+  background: var(--dt-surface-sunken);
+}
+
+.dt-product-topbar-menu-button:focus-visible {
+  outline: 3px solid var(--dt-accent);
+  outline-offset: 2px;
 }
 
 .dt-product-topbar-menu-button span {
@@ -2291,15 +2305,17 @@
   border-bottom: 1px solid var(--dt-code-border);
 }
 .dt-code-block-lang { font-family: var(--dt-font-mono); font-size: 11px; color: var(--dt-syntax-punctuation); }
-.dt-code-block-lines { padding: 12px 0; overflow-x: auto; }
+.dt-code-block-lines { padding: var(--dt-space-12) var(--dt-space-3); overflow-x: auto; }
+.dt-code-block-lines:has(.dt-code-block-line-numbered) { padding-inline-start: var(--dt-space-2); }
 .dt-code-block-lines:focus-visible { outline: 3px solid var(--dt-accent); outline-offset: -3px; }
 .dt-code-block-line {
   display: grid; grid-template-columns: 1fr;
+  width: max-content; min-width: 100%;
   font-family: var(--dt-font-mono); font-size: 12.5px; line-height: 1.75;
 }
 .dt-code-block-line-numbered { grid-template-columns: 38px 1fr; }
-.dt-code-block-lineno { text-align: right; padding-right: 14px; color: var(--dt-syntax-punctuation); user-select: none; }
-.dt-code-block-code { color: var(--dt-code-ink); white-space: pre; padding-right: 14px; }
+.dt-code-block-lineno { text-align: right; padding-right: var(--dt-space-12); color: var(--dt-syntax-punctuation); user-select: none; }
+.dt-code-block-code { color: var(--dt-code-ink); white-space: pre; }
 .dt-code-seg-plain { color: var(--dt-code-ink); }
 .dt-code-seg-key { color: var(--dt-syntax-key); }
 .dt-code-seg-string { color: var(--dt-syntax-string); }
