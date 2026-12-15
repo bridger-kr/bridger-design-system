@@ -24,6 +24,16 @@ describe('data exports', () => {
     }
   });
 
+  it('keeps CodeBlock line numbers and code inside the scrolling region', () => {
+    const { container, rerender } = render(<CodeBlock code="example" />);
+    const line = '.dt-code-block-lines > .dt-code-block-line';
+    expect(container.querySelector(`${line}.dt-code-block-line-numbered > .dt-code-block-lineno + .dt-code-block-code`)?.textContent).toBe('example');
+
+    rerender(<CodeBlock code="example" showLineNumbers={false} />);
+    expect(container.querySelector(`${line} > .dt-code-block-code:only-child`)?.textContent).toBe('example');
+    expect(container.querySelector('.dt-code-block-line-numbered, .dt-code-block-lineno')).toBeNull();
+  });
+
   it('renders tokenized code pane and stat panel contracts', () => {
     const { container } = render(
       <>
