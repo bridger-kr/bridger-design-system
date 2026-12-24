@@ -128,11 +128,14 @@ for (const src of listFiles(SRC_TOKENS, ['.css'])) {
 // any subtree added later) so generated imports can never point at a subtree
 // the mirror does not cover.
 let countJsx = 0;
+// Keep type tests in the TypeScript program, but omit their Vitest imports
+// and declarations from the consumer mirror.
 const srcCodeFiles = listFiles(SRC_REACT, ['.ts', '.tsx']).filter(
   (src) => !src.endsWith('.d.ts') && !src.includes('.test.'),
 );
 
 for (const src of srcCodeFiles) {
+  if (src.includes('.test-d.')) continue;
   const outPath = mirrorPathForSrc(src).replace(/\.tsx?$/, '.jsx');
   const { outputText } = ts.transpileModule(readFileSync(src, 'utf8'), {
     fileName: basename(src),
@@ -193,7 +196,7 @@ if (result.emitSkipped || diagnostics.length > 0) {
 let countDts = 0;
 for (const [fileName, text] of Object.entries(emitted)) {
   const srcRel = relative('__gen__', fileName); // mirrors src/ layout
-  if (srcRel.includes('.test.')) continue;
+  if (srcRel.includes('.test.') || srcRel.includes('.test-d.')) continue;
   const srcRelTs = srcRel.replace(/\.d\.ts$/, '');
   const srcFile = join(SRC_REACT, srcRelTs + '.tsx');
   const src = existsSync(srcFile) ? srcFile : join(SRC_REACT, srcRelTs + '.ts');

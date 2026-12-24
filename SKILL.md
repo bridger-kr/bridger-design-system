@@ -19,7 +19,7 @@ version of this list.
 - Decorative or looping motion: idle pulses, breathing elements, drifting fields, tickers, marquees, scroll-reveal, staggered entrances, or any transition outside the 120–180ms band
 - Card-in-card stacking without a real code, data, or form-group reason
 - Emoji or unicode pictograms in product UI — Lucide line icons only
-- Decorative uppercase eyebrows above headings, or accent-colored periods in headings (the persimmon period belongs to `BrandLogo` only)
+- Decorative uppercase eyebrows above headings, or accent-colored periods in headings (the persimmon period is retired, including on `BrandLogo`)
 - Full-bleed photography or illustration where a real product specimen serves better
 - Centered headlines, paragraphs, or hero copy — composition is left-aligned; only numeric columns right-align
 - Color as the only status/error/selection cue

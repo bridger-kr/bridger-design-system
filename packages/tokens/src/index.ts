@@ -235,7 +235,7 @@ const letterSpacing = freeze({
 } as const);
 
 const fontFeatures = freeze({
-  tabular: "'tnum' 0",
+  tabular: "'tnum' 1",
 } as const);
 
 export const typography = freeze({

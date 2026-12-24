@@ -28,12 +28,10 @@
     "pack:canary": "node scripts/pack-canary.mjs"
   },
   "dependencies": {
-    "@base-ui-components/react": "1.0.0-rc.0",
     "@base-ui/react": "1.8.0",
     "lucide-react": "^1.11.0",
     "react": "^19",
-    "react-dom": "^19",
-    "vitest": "^4.1.8"
+    "react-dom": "^19"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",

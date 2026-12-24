@@ -69,7 +69,7 @@ The palette is chroma-0 neutral and semantic. Neutrals carry zero chroma — red
 | Ink | `--dt-ink` | Default readable text. |
 | Strong ink | `--dt-ink-strong` | Headings, primary values, and high-emphasis text. |
 | Muted text | `--dt-muted`, `--dt-muted-strong` | Helper text and secondary labels. Maintain WCAG AA contrast. |
-| Border | `--dt-border`, `--dt-border-strong` | 1px hairlines — light `rgba(0,0,0,.08)`, dark `rgba(255,255,255,.08)`. Layers separate by borders, not shadows. |
+| Border | `--dt-border`, `--dt-border-strong` | 1px hairlines — `--dt-border: light-dark(oklch(0.145 0 0 / 0.10), oklch(1 0 0 / 0.08))`. Layers separate by borders, not shadows. |
 | Brand accent | `--dt-accent` | Persimmon `#ec5e1f`. Only on the brand mark, focus ring, selection markers, primary action, and status emphasis. Never in body copy, headings, or eyebrows. |
 | Brand action strength | `--dt-accent-strong`, `--dt-accent-bright`, `--dt-accent-ink` | Theme-specific contrast and interaction roles. |
 | Status | `--dt-success`, `--dt-warning`, `--dt-danger`, `--dt-info` | Status semantics only. Never use them as decoration. |
@@ -89,7 +89,7 @@ Persimmon is the only decorative brand accent. It may fill the single primary ac
 - Body and labels use `0` letter spacing. Negative tracking is limited to real H1 and H2 display headings.
 - H1 uses the `--dt-h1-*` tokens, H2 the `--dt-h2-*` tokens, and H3 the `--dt-h3-*` tokens. H1 and H2 are reserved for actual page headings. H3 titles panels and sections. Do not skip heading levels to obtain a visual size.
 - Body uses `--dt-body-size: 16px`, `--dt-body-leading: 1.6`, and `--dt-body-weight: 400`. Label-sized controls and dense rows use the label tokens. Small text uses the small tokens. Captions, badges, and metadata use the caption tokens. Mono text uses `--dt-mono-size: 13px` and `--dt-mono-leading: 1.55` unless a component defines a documented scale.
-- Apply tabular figures to counts, prices, quotas, durations, timestamps, IDs, and table values with `font-variant-numeric: tabular-nums` or the `--dt-tabular` contract. Numeric alignment must not depend on a fallback font.
+- Apply tabular figures to counts, prices, quotas, durations, timestamps, IDs, and table values with `font-variant-numeric: tabular-nums` or `font-feature-settings: var(--dt-tabular)` (`--dt-tabular: 'tnum' 1`). Numeric alignment must not depend on a fallback font.
 - Do not use decorative uppercase eyebrows. A section starts with its real heading. Short uppercase technical terms may appear in inline mono chips when they convey a real value.
 - All text is left-aligned. The only exceptions are numeric table columns, which right-align for comparison, and icon-only controls, which center their icon inside the hit area. Centered headlines, centered paragraphs, and justified text are prohibited.
 
@@ -153,8 +153,8 @@ Use the shared order. Do not introduce an arbitrary z-index that conflicts with 
 
 ### 4.8 Motion
 
-- All interaction motion uses the shared easing `--dt-ease: cubic-bezier(0.23, 1, 0.32, 1)` and stays inside the 120–180ms band. The steps are fast `120ms`, base `150ms`, and slow `180ms`. No transition or animation may exceed 180ms.
-- Use the `--dt-motion-*` token set rather than inventing transition strings. Durations outside the band — including the legacy 200ms, 280ms, and 600ms steps and every long-duration loop tier — are retired; see Section 12.
+- All interaction motion uses the shared easing `--dt-ease: cubic-bezier(0.23, 1, 0.32, 1)` and stays inside the 120–180ms band. The steps are `--dt-duration-fast: 120ms` and `--dt-duration-base: 160ms`. No transition or animation may exceed 180ms.
+- Use the `--dt-duration-*` token set rather than inventing transition strings. Durations outside the band — including the legacy 200ms, 280ms, and 600ms steps and every long-duration loop tier — are retired.
 - Motion must clarify a state change. Do not use bounce, spring overshoot, or staggered entrance choreography in components.
 - No repeating or looping animation is permitted. The single exception is a loading indicator (spinner) that runs only while an operation is genuinely in progress and stops under `prefers-reduced-motion`. Idle pulses, breathing dots, drifting fields, tickers, and marquee content are prohibited.
 - Scroll-reveal animation is prohibited. Content must not depend on scroll position to appear.
@@ -357,7 +357,7 @@ Brand and marketing composites. These are the landing-side primitives that depen
 
 | Component | Anatomy | Variant axes | Notes |
 | --- | --- | --- | --- |
-| `BrandLogo` | wordmark or symbol | size (`lg`, `md`, `symbol`, `favicon`), language (`Korean`, `English`) | Persimmon wordmark + persimmon period. Single source of brand identity. |
+| `BrandLogo` | wordmark or symbol | size (`lg`, `md`, `symbol`, `favicon`), language (`Korean`, `English`) | Neutral wordmark (no period) + persimmon square-b symbol. Single source of brand identity. |
 | `SectionCard` | bordered card with header, body, optional action | tone | Landing section anchor. |
 | `ToolCard` | tool surface with title, description, status | tone, status | Console tool list and onboarding cards. |
 | `ActionList` | numbered, clickable guide list with optional `ActionListIndex` | interactive, density | Guide-first console workflows. |
@@ -409,7 +409,7 @@ Measured values taken from the references and adopted as Bridger v2 targets:
 | Neutral ink | `oklch(0.205 0 0)` text, `oklch(0.556 0 0)` muted | Kumo |
 | Neutral canvas (light) | `#ffffff` surface, `oklch(0.9875 0 0)` paper | Kumo |
 | Neutral canvas (dark) | `oklch(0.1 0 0)` paper, `oklch(0.17 0 0)` surface; text `oklch(0.97 0 0)`, muted `oklch(0.708 0 0)` | Kumo |
-| Hairline border | 1px `rgba(0,0,0,0.08)` light / `rgba(255,255,255,0.08)` dark | Kumo |
+| Hairline border | 1px `var(--dt-border)` in both themes | Kumo |
 | Radius | `4px` chip / `6px` control / `8px` card | Kumo |
 | Type range | `12–36px`, fixed steps, weights `400/500/600` | Kumo + Open WebUI |
 | Motion | `120–180ms`, state changes only, no loops | Open WebUI |
@@ -462,7 +462,6 @@ Current accepted debt (tracked until exit conditions are met):
 
 | Item | Trade-off | Why it exists | Surface | Exit condition |
 | --- | --- | --- | --- | --- |
-| Contract values predate v2 | `packages/tokens/css/contract.css` and its app mirrors still carry warm-leaning neutrals, radius values `6/10/14`, motion durations `200/280/600ms`, decorative radial-wash and `*-gradient` tokens, layered decorative elevation tokens, translucency/blur tokens, long-duration loop-motion tokens, eyebrow type tokens, and display tracking tokens that v2 prohibits. | Retargeting the contract is a breaking token change that must land together with the `landing/` and `dashboard/` mirrors and `npm run check:tokens`; a doc-only PR cannot flip them safely. | tokens | A dedicated token PR retargets the contract to chroma-0 neutrals, radius `4/6/8`, motion `120–180ms`, and deletes every prohibited decorative token, then updates the app mirrors and passes `check:tokens`. |
 | `Panel` is exported from `packages/react/src/components/core/Surface.tsx` | The file name (`Surface.tsx`) does not match the exported component (`Panel`), which makes the import path less self-explanatory than other core primitives. | Vestige from an earlier consolidation; renaming requires touching every consumer in `landing/` and `dashboard/` simultaneously to avoid a broken window. | core | Rename the file to `Panel.tsx` and migrate consumers in a single batched change. The barrel and the type aliases keep the public API stable. |
 | `ToggleSwitch` is a public alias of `Switch` | Two names describe the same component, increasing the surface area for documentation and code search. | Existing dashboards and one earlier product import path used `ToggleSwitch`; keeping the alias avoids a breaking change before the major surface migration completes. | forms | Once `ToggleSwitch` callers are migrated, mark the export `@deprecated` for one minor cycle, then remove in a subsequent major. |
 
