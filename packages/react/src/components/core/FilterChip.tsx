@@ -23,7 +23,7 @@ export interface FilterChipProps {
 /**
  * FilterChip — a toggleable filter / tag for catalog facets (분야, 프로토콜, 상태).
  * Crisp small-radius tag with a hairline, NOT a rounded-full cushion. Active =
- * persimmon tint + border + bold. Optional count (mono) and a removable ✕.
+ * persimmon tint + border + bold. Optional count (mono) and a remove button.
  * @startingPoint section="Core" subtitle="Toggleable catalog filter" viewport="520x80"
  */
 export const FilterChip = forwardRef<HTMLSpanElement | HTMLButtonElement, FilterChipProps>(

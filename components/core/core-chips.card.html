@@ -38,7 +38,7 @@
   <div class="spec">
     <div class="lbl">프로토콜 · 아이콘 + 토글</div>
     <div class="chips">
-      <span class="chip on"><span class="ic" data-ico="zap"></span>MCP</span>
+      <span class="chip on"><span class="ic" data-ico="plug"></span>MCP</span>
       <span class="chip"><span class="ic" data-ico="globe"></span>REST</span>
       <span class="chip"><span class="ic" data-ico="radio"></span>SSE</span>
     </div>
@@ -55,7 +55,7 @@
   </div>
 </div>
 <script>
-  const map = { zap:'Zap', globe:'Globe', radio:'Radio', x:'X' };
+  const map = { plug:'Plug', globe:'Globe', radio:'Radio', x:'X' };
   document.querySelectorAll('[data-ico]').forEach((el) => {
     const g = window.lucide[map[el.dataset.ico]]; if (!g) return;
     const x = el.classList.contains('x');

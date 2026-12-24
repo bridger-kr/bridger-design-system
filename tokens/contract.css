@@ -203,7 +203,7 @@
      inside code surfaces keep a consistent fallback width. */
   --dt-font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --dt-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Pretendard Variable', monospace;
-  --dt-tabular: 'tnum' 0;
+  --dt-tabular: 'tnum' 1;
 
   /* Fixed 7-step scale; no size outside it is permitted. */
   --dt-h1-size: 36px;
