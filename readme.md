@@ -69,6 +69,8 @@ npm). See [`packages/figma-plugin/store-assets/PUBLISH.md`](packages/figma-plugi
 
 ### Develop
 
+We support Node.js 22.13 and later. Use Node.js 26 for development (`nvm use`).
+
 ```sh
 pnpm install
 pnpm generate     # regenerate the root mirror (components/ + tokens/) from packages/
