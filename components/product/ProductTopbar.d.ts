@@ -7,6 +7,8 @@ export interface ProductTopbarProps extends HTMLAttributes<HTMLElement> {
     brand: ReactNode;
     actions: ReactNode;
     mobileActions?: ReactNode;
+    /** Enable scrolling inside the mobile menu panel. */
+    panelScroll?: boolean;
     mobileMenuCloseLabel?: string;
     mobileMenuDialogLabel?: string;
     mobileMenuLabel?: string;

@@ -161,13 +161,13 @@ export const ProductTopbarMenu = forwardRef(function ProductTopbarMenu({ childre
     </div>);
 });
 ProductTopbarMenu.displayName = 'ProductTopbarMenu';
-export const ProductTopbar = forwardRef(function ProductTopbar({ brand, actions, mobileActions, mobileMenuCloseLabel, mobileMenuDialogLabel, mobileMenuLabel = 'Menu', mobileMenuNavigationLabel, className, ...rest }, ref) {
+export const ProductTopbar = forwardRef(function ProductTopbar({ brand, actions, mobileActions, panelScroll, mobileMenuCloseLabel, mobileMenuDialogLabel, mobileMenuLabel = 'Menu', mobileMenuNavigationLabel, className, ...rest }, ref) {
     return (<header ref={ref} className={cx('dt-product-topbar', className)} {...rest}>
       <div className="dt-product-topbar-brand">{brand}</div>
       <nav className="dt-product-topbar-actions" aria-label="Primary">
         {actions}
       </nav>
-      <ProductTopbarMenu label={mobileMenuLabel} closeLabel={mobileMenuCloseLabel} dialogLabel={mobileMenuDialogLabel} navigationLabel={mobileMenuNavigationLabel}>
+      <ProductTopbarMenu panelScroll={panelScroll} label={mobileMenuLabel} closeLabel={mobileMenuCloseLabel} dialogLabel={mobileMenuDialogLabel} navigationLabel={mobileMenuNavigationLabel}>
         {mobileActions ?? actions}
       </ProductTopbarMenu>
     </header>);

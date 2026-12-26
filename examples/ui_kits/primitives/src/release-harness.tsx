@@ -6,7 +6,7 @@ import {
   DSLocaleProvider,
   Field,
   LogRow,
-  ProductTopbarMenu,
+  ProductTopbar,
   Select,
   Sidebar,
   StatTile,
@@ -46,15 +46,25 @@ const ROWS = [
 
 // ?menu=long or ?menu=short, with &scroll=off for the default panel.
 function MenuExample({ count }: { count: number }) {
-  return (
-    <ProductTopbarMenu panelScroll={params.get('scroll') !== 'off'} label="메뉴" closeLabel="닫기">
+  const mobileActions = (
+    <>
       <Button disabled>사용 불가</Button>
       {Array.from({ length: count }, (_, index) => (
         <Button key={index} variant="ghost" render={<a href={`#item-${index + 1}`} />}>
           항목 {index + 1}
         </Button>
       ))}
-    </ProductTopbarMenu>
+    </>
+  );
+  return (
+    <ProductTopbar
+      brand="Bridger"
+      actions={<Button variant="ghost">문서</Button>}
+      mobileActions={mobileActions}
+      mobileMenuLabel="메뉴"
+      mobileMenuCloseLabel="닫기"
+      panelScroll={params.get('scroll') !== 'off'}
+    />
   );
 }
 

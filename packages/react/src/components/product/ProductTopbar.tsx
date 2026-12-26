@@ -33,6 +33,8 @@ export interface ProductTopbarProps extends HTMLAttributes<HTMLElement> {
   brand: ReactNode;
   actions: ReactNode;
   mobileActions?: ReactNode;
+  /** Enable scrolling inside the mobile menu panel. */
+  panelScroll?: boolean;
   mobileMenuCloseLabel?: string;
   mobileMenuDialogLabel?: string;
   mobileMenuLabel?: string;
@@ -233,6 +235,7 @@ export const ProductTopbar = forwardRef<HTMLElement, ProductTopbarProps>(functio
     brand,
     actions,
     mobileActions,
+    panelScroll,
     mobileMenuCloseLabel,
     mobileMenuDialogLabel,
     mobileMenuLabel = 'Menu',
@@ -249,6 +252,7 @@ export const ProductTopbar = forwardRef<HTMLElement, ProductTopbarProps>(functio
         {actions}
       </nav>
       <ProductTopbarMenu
+        panelScroll={panelScroll}
         label={mobileMenuLabel}
         closeLabel={mobileMenuCloseLabel}
         dialogLabel={mobileMenuDialogLabel}
