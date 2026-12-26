@@ -114,6 +114,7 @@ test.describe('release matrix', () => {
 
   test('keyboard focus reaches interactive controls with a visible ring', async ({ page }) => {
     await page.goto('/app/release-harness.html');
+    await expect(page.locator('[data-matrix="root"]')).toBeVisible();
     // First tab stops land on real controls (buttons/inputs), not the page chrome.
     await page.keyboard.press('Tab');
     const tag = await page.evaluate(() => document.activeElement?.tagName.toLowerCase());
