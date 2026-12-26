@@ -37,6 +37,8 @@ v2 tightens the canon to a strictly flat, neutral system. The quality bar is Kum
 
 ### 3.2 Language and voice
 
+See the [brand guide](docs/brand-guide.md) for Korean copy examples and terminology.
+
 - Korean is the default product language. English is a parity locale under the landing site's `/en` route.
 - Apply `word-break: keep-all` to Korean copy so phrases do not break mid-word.
 - Write tersely, operationally, and declaratively. Prefer short noun phrases, instructions, and recovery actions over sales copy or conversational filler.
@@ -595,6 +597,8 @@ Canonical files live in `assets/brand/`. They are authored assets, not generated
 | `og-default.svg`, `og-default.png` | 1200x630 social image: flat `--dt-bg` field, mark + wordmark + headline only |
 
 ### 15.3 Usage
+
+See the [brand guide](docs/brand-guide.md) for logo examples on light and dark backgrounds.
 
 - Minimum sizes: wordmark `20px` tall; mark `16px` square.
 - Clearspace: at least a quarter of the mark's edge on every side.
