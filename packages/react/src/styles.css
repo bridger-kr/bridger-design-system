@@ -1412,6 +1412,12 @@
   animation: dt-product-topbar-menu-reveal var(--dt-duration-base) var(--dt-ease) backwards;
 }
 
+.dt-product-topbar-menu-panel[data-panel-scroll='true'] {
+  box-sizing: border-box;
+  max-height: calc(100svh - 88px);
+  overflow-y: auto;
+}
+
 .dt-product-topbar-menu-navigation {
   display: grid;
   min-width: 0;
