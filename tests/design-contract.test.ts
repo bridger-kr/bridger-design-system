@@ -7,6 +7,7 @@ function read(path: string) {
 }
 
 const design = read('DESIGN.md');
+const guide = read('docs/brand-guide.md');
 const contract = read('packages/tokens/css/contract.css');
 
 function token(name: string) {
@@ -16,6 +17,25 @@ function token(name: string) {
 }
 
 describe('Design contract', () => {
+  it.each(['3.2', '15.3'])('links section %s to the brand guide', (section) => {
+    const content = design.split('### ' + section + ' ')[1]?.split(/^#{2,3} /m)[0];
+    expect(content).toContain('](docs/brand-guide.md)');
+  });
+
+  it('uses declared CSS tokens in the brand guide', () => {
+    const names = new Set(guide.match(/--dt-[a-z0-9-]+/g));
+    expect(names.size).toBeGreaterThan(0);
+    for (const name of names) token(name);
+  });
+
+  it('resolves the brand guide links and eight distinct logo examples', () => {
+    const links = Array.from(guide.matchAll(/\]\((\.\.\/[^)#]+)/g), match => match[1]);
+    expect(links).toContain('../DESIGN.md');
+    const examples = links.filter(path => path.startsWith('../assets/brand/usage/'));
+    expect(new Set(examples).size).toBe(8);
+    for (const path of links) expect(read('docs/' + path).length).toBeGreaterThan(0);
+  });
+
   it.each(['--dt-duration-fast', '--dt-duration-base', '--dt-border', '--dt-tabular'])(
     'documents the CSS value of %s',
     (name) => {
