@@ -300,6 +300,8 @@ Generated-tree sources (edit these, never the mirror):
 - **navigation** — Breadcrumb, Menu, Sidebar (console nav rail), CommandPalette (⌘K), Stepper (onboarding progress), ThemeSwitch (system/light/dark preference).
 - **product** — BrandLogo (wordmark + symbol/favicon variants), SectionCard, ToolCard, ActionList + ActionListIndex (numbered guide list), AnnotationHotspot (annotated product proof, static marker), ChatBubble (composed conversation sample), ProductShell (flat composition host) + ProductSideRail, ProductPageHeader (sub-page hero), ProductTopbar + ProductTopbarMenu (landing topbar with mobile drawer), SearchPill (topbar search).
 
+For a landing navbar that renders `ProductTopbar`, set `panelScroll` on the topbar. It forwards the option to the mobile panel containing `mobileActions` (or `actions` when omitted). Standalone `ProductTopbarMenu` accepts the same option directly. Both default to `false`. Enabling it caps the panel at `calc(100svh - 88px)` and scrolls vertical overflow. The app controls alignment, spacing, responsive placement and layout.
+
 Every primitive is flat-by-default: a card at rest is a **bordered plane with no shadow**; shadows are for genuinely floating layers only (menus, toasts, drawers, dialogs, the palette). Inline controls use hairlines or fills, radius stays crisp (4–8px), classification badges are crisp tags (not rounded-full cushions), and color is restrained to the one persimmon + status semantics. No eyebrow kickers.
 
 **`examples/`** — standalone demos (not part of the published library; see [`examples/README.md`](examples/README.md)):

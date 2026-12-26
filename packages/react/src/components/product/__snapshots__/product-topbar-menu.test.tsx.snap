@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ProductTopbarMenu panelScroll > only marks the open panel when opted in 1`] = `
+<div
+  class="dt-product-topbar-menu-panel"
+  data-panel-scroll="true"
+  id="_r_0_"
+>
+  <nav
+    aria-label="Mobile primary"
+    class="dt-product-topbar-menu-navigation"
+  >
+    <a
+      href="#last"
+    >
+      Last
+    </a>
+  </nav>
+</div>
+`;

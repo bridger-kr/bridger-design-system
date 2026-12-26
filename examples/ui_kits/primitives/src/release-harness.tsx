@@ -6,6 +6,7 @@ import {
   DSLocaleProvider,
   Field,
   LogRow,
+  ProductTopbar,
   Select,
   Sidebar,
   StatTile,
@@ -43,10 +44,39 @@ const ROWS = [
   { name: 'realestate_getRTMSData', calls: '312', status: '경고' },
 ];
 
+// ?menu=long or ?menu=short, with &scroll=off for the default panel.
+function MenuExample({ count }: { count: number }) {
+  const mobileActions = (
+    <>
+      <Button disabled>사용 불가</Button>
+      {Array.from({ length: count }, (_, index) => (
+        <Button key={index} variant="ghost" render={<a href={`#item-${index + 1}`} />}>
+          항목 {index + 1}
+        </Button>
+      ))}
+    </>
+  );
+  return (
+    <ProductTopbar
+      brand="Bridger"
+      actions={<Button variant="ghost">문서</Button>}
+      mobileActions={mobileActions}
+      mobileMenuLabel="메뉴"
+      mobileMenuCloseLabel="닫기"
+      panelScroll={params.get('scroll') !== 'off'}
+    />
+  );
+}
+
 function Matrix() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, []);
+
+  const menu = params.get('menu');
+  if (menu === 'long' || menu === 'short') {
+    return <MenuExample count={menu === 'long' ? 24 : 2} />;
+  }
 
   return (
     <DSLocaleProvider locale={locale}>

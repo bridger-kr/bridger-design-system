@@ -31,7 +31,7 @@ function isFocusableInsideMenu(element, menu) {
     }
     return true;
 }
-export const ProductTopbarMenu = forwardRef(function ProductTopbarMenu({ children, closeLabel, dialogLabel = 'Mobile menu', label = 'Menu', navigationLabel = 'Mobile primary', className, open: openProp, defaultOpen, onOpenChange, ...rest }, ref) {
+export const ProductTopbarMenu = forwardRef(function ProductTopbarMenu({ children, closeLabel, dialogLabel = 'Mobile menu', label = 'Menu', navigationLabel = 'Mobile primary', className, panelScroll = false, open: openProp, defaultOpen, onOpenChange, ...rest }, ref) {
     const [open, setOpen] = useControllableState({
         value: openProp,
         defaultValue: defaultOpen ?? false,
@@ -153,7 +153,7 @@ export const ProductTopbarMenu = forwardRef(function ProductTopbarMenu({ childre
         <span className="dt-product-topbar-menu-line dt-product-topbar-menu-line-middle" aria-hidden="true"/>
         <span className="dt-product-topbar-menu-line dt-product-topbar-menu-line-bottom" aria-hidden="true"/>
       </button>
-      {open ? (<div id={panelId} className="dt-product-topbar-menu-panel" onClick={handleMenuPanelClick}>
+      {open ? (<div id={panelId} className="dt-product-topbar-menu-panel" data-panel-scroll={panelScroll ? 'true' : undefined} onClick={handleMenuPanelClick}>
           <nav className="dt-product-topbar-menu-navigation" aria-label={navigationLabel}>
             {children}
           </nav>
@@ -161,13 +161,13 @@ export const ProductTopbarMenu = forwardRef(function ProductTopbarMenu({ childre
     </div>);
 });
 ProductTopbarMenu.displayName = 'ProductTopbarMenu';
-export const ProductTopbar = forwardRef(function ProductTopbar({ brand, actions, mobileActions, mobileMenuCloseLabel, mobileMenuDialogLabel, mobileMenuLabel = 'Menu', mobileMenuNavigationLabel, className, ...rest }, ref) {
+export const ProductTopbar = forwardRef(function ProductTopbar({ brand, actions, mobileActions, panelScroll, mobileMenuCloseLabel, mobileMenuDialogLabel, mobileMenuLabel = 'Menu', mobileMenuNavigationLabel, className, ...rest }, ref) {
     return (<header ref={ref} className={cx('dt-product-topbar', className)} {...rest}>
       <div className="dt-product-topbar-brand">{brand}</div>
       <nav className="dt-product-topbar-actions" aria-label="Primary">
         {actions}
       </nav>
-      <ProductTopbarMenu label={mobileMenuLabel} closeLabel={mobileMenuCloseLabel} dialogLabel={mobileMenuDialogLabel} navigationLabel={mobileMenuNavigationLabel}>
+      <ProductTopbarMenu panelScroll={panelScroll} label={mobileMenuLabel} closeLabel={mobileMenuCloseLabel} dialogLabel={mobileMenuDialogLabel} navigationLabel={mobileMenuNavigationLabel}>
         {mobileActions ?? actions}
       </ProductTopbarMenu>
     </header>);

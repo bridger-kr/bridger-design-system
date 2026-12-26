@@ -33,6 +33,8 @@ export interface ProductTopbarProps extends HTMLAttributes<HTMLElement> {
   brand: ReactNode;
   actions: ReactNode;
   mobileActions?: ReactNode;
+  /** Enable scrolling inside the mobile menu panel. */
+  panelScroll?: boolean;
   mobileMenuCloseLabel?: string;
   mobileMenuDialogLabel?: string;
   mobileMenuLabel?: string;
@@ -45,6 +47,8 @@ export interface ProductTopbarMenuProps extends HTMLAttributes<HTMLDivElement> {
   dialogLabel?: string;
   label?: string;
   navigationLabel?: string;
+  /** Limit the panel to the viewport and scroll overflowing menu items. */
+  panelScroll?: boolean;
   /** Controlled open state of the mobile menu. */
   open?: boolean;
   /** Uncontrolled initial open state. */
@@ -60,6 +64,7 @@ export const ProductTopbarMenu = forwardRef<HTMLDivElement, ProductTopbarMenuPro
     label = 'Menu',
     navigationLabel = 'Mobile primary',
     className,
+    panelScroll = false,
     open: openProp,
     defaultOpen,
     onOpenChange,
@@ -209,7 +214,12 @@ export const ProductTopbarMenu = forwardRef<HTMLDivElement, ProductTopbarMenuPro
         <span className="dt-product-topbar-menu-line dt-product-topbar-menu-line-bottom" aria-hidden="true" />
       </button>
       {open ? (
-        <div id={panelId} className="dt-product-topbar-menu-panel" onClick={handleMenuPanelClick}>
+        <div
+          id={panelId}
+          className="dt-product-topbar-menu-panel"
+          data-panel-scroll={panelScroll ? 'true' : undefined}
+          onClick={handleMenuPanelClick}
+        >
           <nav className="dt-product-topbar-menu-navigation" aria-label={navigationLabel}>
             {children}
           </nav>
@@ -225,6 +235,7 @@ export const ProductTopbar = forwardRef<HTMLElement, ProductTopbarProps>(functio
     brand,
     actions,
     mobileActions,
+    panelScroll,
     mobileMenuCloseLabel,
     mobileMenuDialogLabel,
     mobileMenuLabel = 'Menu',
@@ -241,6 +252,7 @@ export const ProductTopbar = forwardRef<HTMLElement, ProductTopbarProps>(functio
         {actions}
       </nav>
       <ProductTopbarMenu
+        panelScroll={panelScroll}
         label={mobileMenuLabel}
         closeLabel={mobileMenuCloseLabel}
         dialogLabel={mobileMenuDialogLabel}
